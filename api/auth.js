@@ -12,6 +12,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET' && action === 'me') {
       const session = getSession(req);
       if (!session) return sendJson(res, 401, { error: 'Sign in required.' });
+      setSessionCookie(res, session.sub);
       return sendJson(res, 200, { user: { id: session.sub } });
     }
     if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed.' }, { Allow: 'GET, POST' });

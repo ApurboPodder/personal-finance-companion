@@ -1,10 +1,11 @@
-import { dataPath, getSession, initialUserData, parseBody, readPrivateJson, requireSessionSecret, safeRequestOrigin, sendJson, writePrivateJson } from '../lib/server.js';
+import { dataPath, getSession, initialUserData, parseBody, readPrivateJson, requireSessionSecret, safeRequestOrigin, sendJson, setSessionCookie, writePrivateJson } from '../lib/server.js';
 
 export default async function handler(req, res) {
   try {
     requireSessionSecret();
     const session = getSession(req);
     if (!session) return sendJson(res, 401, { error: 'Sign in required.' });
+    setSessionCookie(res, session.sub);
     const pathname = dataPath(session.sub);
     if (req.method === 'GET') {
       let stored = await readPrivateJson(pathname);

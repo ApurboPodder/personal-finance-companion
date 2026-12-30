@@ -2,6 +2,12 @@
 
 A responsive personal finance tracker with separate income and expense ledgers, wallet and bank balances, and daily, weekly, and monthly reports.
 
+## Install on a phone
+
+Deploy the app to Vercel (or another HTTPS host), then open its URL in your phone's browser. On Android, use the **Install app** button when it appears, or the browser menu's **Install app** option. On iPhone, use **Share → Add to Home Screen** in Safari. The app shell is cached for offline loading; sign-in and cloud data still need a connection.
+
+Signed-in sessions end after 15 minutes without activity. Activity in another open Daybook tab counts too.
+
 ## Accounts and private storage
 
 The app uses email and password sign-in. Passwords are hashed on the server; the browser receives an HTTP-only session cookie. Each user's data is stored in that user's own JSON object in a **private Vercel Blob store**. The server checks the session before it reads or writes that object.
