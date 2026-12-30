@@ -1,0 +1,11 @@
+{
+  "name": "personal-finance-companion",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
+}

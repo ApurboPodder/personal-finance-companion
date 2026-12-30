@@ -11,6 +11,23 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <section class="auth-gate" id="authGate" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <a href="#" class="brand auth-brand"><span class="brand-mark">d</span><span>daybook<span class="brand-dot">.</span></span></a>
+      <div class="section-kicker auth-kicker">YOUR MONEY, YOUR SPACE</div>
+      <h1 id="authTitle">Welcome back<span class="title-period">.</span></h1>
+      <p class="auth-subtitle">Sign in to see your personal finance logs.</p>
+      <div class="auth-mode-switch"><button class="auth-mode active" type="button" data-mode="login">Sign in</button><button class="auth-mode" type="button" data-mode="register">Create account</button></div>
+      <form id="authForm">
+        <label id="authNameLabel" hidden>Your name<input id="authName" maxlength="60" autocomplete="name" placeholder="Your name" /></label>
+        <label>Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com" /></label>
+        <label>Password<input id="authPassword" type="password" required minlength="10" maxlength="128" autocomplete="current-password" placeholder="At least 10 characters" /></label>
+        <button class="primary-button auth-submit" id="authSubmit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="auth-message" id="authMessage" role="status"></p>
+      <div class="auth-privacy">Each account has its own private logs.</div>
+    </div>
+  </section>
   <div class="app-shell">
     <aside class="sidebar">
       <a href="#" class="brand"><span class="brand-mark">d</span><span>daybook<span class="brand-dot">.</span></span></a>
@@ -25,7 +42,7 @@
     </aside>
     <button class="nav-scrim" id="navScrim" aria-label="Close navigation"></button>
     <main class="main-content" id="overview">
-      <header class="topbar"><div class="mobile-head-left"><button class="menu-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button><div class="mobile-brand"><span class="brand-mark">d</span> daybook<span class="brand-dot">.</span></div></div><div class="breadcrumb">My workspace <span>/</span> <b id="pageTitle">Overview</b></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" aria-label="Notifications">♧<i></i></button><div class="avatar small" id="headerAvatar">A</div></div></header>
+      <header class="topbar"><div class="mobile-head-left"><button class="menu-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button><div class="mobile-brand"><span class="brand-mark">d</span> daybook<span class="brand-dot">.</span></div></div><div class="breadcrumb">My workspace <span>/</span> <b id="pageTitle">Overview</b></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><span class="cloud-status" id="cloudStatus" aria-live="polite"></span><button class="signout-button" id="signOutButton">Sign out</button><div class="avatar small" id="headerAvatar">A</div></div></header>
       <div class="app-page active" id="overviewPage">
       <section class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> YOUR MONEY, IN PERSPECTIVE</div><h1>A clearer picture,<br class="mobile-break"/> every day<span class="title-period">.</span></h1><p class="welcome-sub">Small steps today. More confidence tomorrow.</p></div><button class="primary-button" id="addTop"><span>＋</span> Add transaction</button></section>
       <section class="summary-grid" aria-label="Financial summary">
@@ -57,7 +74,7 @@
       </section>
       <section class="app-page dedicated-page" id="accountPage">
         <div class="page-intro"><div><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL SPACE</div><h1>My account<span class="title-period">.</span></h1><p class="welcome-sub">Set your details and how amounts appear in Daybook.</p></div></div>
-        <form class="panel account-panel" id="accountForm"><div class="account-section-title"><div class="account-avatar" id="accountAvatar">A</div><div><h2>Basic details</h2><p>Your information stays in this browser.</p></div></div><div class="account-fields"><label>Full name<input id="accountName" maxlength="60" placeholder="Your name" /></label><label>Email address<input id="accountEmail" type="email" placeholder="you@example.com" /></label><label>Phone number<input id="accountPhone" type="tel" inputmode="tel" placeholder="+880 1XXX-XXXXXX" /></label><label>Currency<select id="accountCurrency"><option value="BDT">BDT — Bangladeshi taka (৳)</option><option value="USD">USD — US dollar ($)</option><option value="EUR">EUR — euro (€)</option><option value="GBP">GBP — British pound (£)</option><option value="INR">INR — Indian rupee (₹)</option></select></label></div><div class="account-actions"><span id="accountSaved" aria-live="polite">Currency defaults to BDT.</span><button class="primary-button" type="submit">Save account details <span>→</span></button></div></form>
+        <form class="panel account-panel" id="accountForm"><div class="account-section-title"><div class="account-avatar" id="accountAvatar">A</div><div><h2>Basic details</h2><p>Your information is saved with your private account.</p></div></div><div class="account-fields"><label>Full name<input id="accountName" maxlength="60" placeholder="Your name" /></label><label>Sign-in email<input id="accountEmail" type="email" placeholder="you@example.com" readonly /></label><label>Phone number<input id="accountPhone" type="tel" inputmode="tel" placeholder="+880 1XXX-XXXXXX" /></label><label>Currency<select id="accountCurrency"><option value="BDT">BDT — Bangladeshi taka (৳)</option><option value="USD">USD — US dollar ($)</option><option value="EUR">EUR — euro (€)</option><option value="GBP">GBP — British pound (£)</option><option value="INR">INR — Indian rupee (₹)</option></select></label></div><div class="account-actions"><span id="accountSaved" aria-live="polite">Currency defaults to BDT.</span><button class="primary-button" type="submit">Save account details <span>→</span></button></div></form>
       </section>
     </main>
   </div>
