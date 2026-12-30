@@ -16,3 +16,4 @@
 @media(max-width:740px){.auth-gate{padding:16px}.auth-card{padding:23px 19px}.auth-brand{margin-bottom:24px}.cloud-status{display:none}.signout-button{font-size:9px;padding:4px}.top-actions .avatar{display:none}}
 .auth-gate[hidden]{display:none}
 .auth-card label[hidden]{display:none}
+.edit-action-heading{text-align:right!important}.edit-transaction{border:0;background:#edf3eb;color:#4d7052;border-radius:5px;padding:5px 8px;font-size:9px;font-weight:600}.edit-transaction:hover{background:#dfeadd;color:#315d4a}.table-wrap td:last-child .edit-transaction{margin-left:auto;display:block}.ledger-table-wrap td:last-child .edit-transaction{margin-left:auto;display:block}
